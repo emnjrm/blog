@@ -58,14 +58,14 @@
                     <td class="text-end">
                         <a href="{{ route('users.edit', $user) }}">Edit</a>
 
-                        <button type="button" class="btn btn-link text-danger p-0 ms-3"
-                                data-bs-toggle="modal" data-bs-target="#deleteDialog"
-                                data-url="{{ route('users.destroy', $user) }}"
-                                data-title="Delete user?"
-                                data-message="{{ $user->name }} will be moved to Trash. You can restore it later."
-                                data-label="Delete">
+                       <button type="button" class="btn btn-link text-danger p-0 ms-3"
+                               data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
+                               data-action="{{ route('users.destroy', $user) }}"
+                               data-title="Delete user?"
+                               data-message="{{ $user->name }} will be moved to Trash. You can restore it later."
+                               data-button="Delete">
                             Delete
-                        </button>
+                       </button>
                     </td>
                 </tr>
             @empty
@@ -82,5 +82,5 @@
 
     {{ $users->links() }}
 
-    <x-delete-dialog />
+    @include('components.delete-modal')
 @endsection
